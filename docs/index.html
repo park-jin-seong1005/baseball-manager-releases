@@ -242,7 +242,7 @@ let shown = 0, done = 0;
 captions.forEach((c, i) => {
   const n = String(i + 1).padStart(2, '0');
   const img = new Image();
-  img.loading = 'lazy';
+  img.decoding = 'async'; // loading=lazy는 문서에 붙기 전 이미지라 불러오지 않아 뺐다
   img.alt = c;
   img.onload = () => {
     const f = document.createElement('figure');
