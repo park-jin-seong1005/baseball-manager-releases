@@ -1,17 +1,30 @@
 # Baseball Manager
 
-감독 겸 단장으로 한 시즌을 끝까지. 감독 겸 단장이 되어 경기 운영부터 FA·트레이드·드래프트·연봉 협상까지 직접 맡는 야구 매니지먼트 게임입니다 (Windows 10/11, 무료 베타).
+감독 겸 단장으로 한 시즌을 끝까지. 감독 겸 단장이 되어 경기 운영부터 FA·트레이드·드래프트·연봉 협상까지 직접 맡는 야구 매니지먼트 게임입니다 (Windows 10/11·macOS 12 이상, 무료 베타).
 
 ## 내려받기
 
-1. [최신 릴리스](https://github.com/park-jin-seong1005/baseball-manager-releases/releases/latest)의 Assets에서 `…-setup.exe` 설치 파일을 내려받습니다.
-2. 내려받은 파일을 실행해 설치합니다. 관리자 권한은 필요 없습니다.
-3. 설치한 뒤에는 새 버전이 나오면 게임 시작 화면에 안내가 뜨고, "설치"를 누르면 업데이트됩니다. 세이브는 그대로 이어집니다.
+[최신 릴리스](https://github.com/park-jin-seong1005/baseball-manager-releases/releases/latest)의 Assets에서 내려받습니다.
+
+- **Windows**: `…-setup.exe`를 실행해 설치합니다. 관리자 권한은 필요 없습니다.
+- **Mac** (Apple Silicon·Intel 모두): `…-mac.dmg`를 열고 Baseball Manager를 응용 프로그램(Applications) 폴더로 끌어 놓습니다. 처음 열 때는 아래 "Mac에서 처음 열 때"를 보세요.
+
+설치한 뒤에는 새 버전이 나오면 게임 시작 화면에 안내가 뜨고, "설치"를 누르면 업데이트됩니다. 세이브는 그대로 이어집니다.
 
 ## Windows 보호 경고가 뜰 때
 
 개인이 만든 게임이라 코드 서명 인증서가 없어서 "Windows의 PC 보호" 창이 뜰 수 있습니다.
 **추가 정보**를 누른 뒤 **실행**을 누르면 설치가 계속됩니다.
+
+## Mac에서 처음 열 때
+
+Apple 개발자 서명·공증이 없는 베타라 처음 열 때 macOS가 "확인되지 않은 개발자" 경고를 띄웁니다. 한 번만 허용하면 다음부터는 그냥 열립니다.
+
+- **macOS 15 (Sequoia) 이상**: 앱을 한 번 열어 경고가 뜨면 **완료**를 누릅니다. **시스템 설정 → 개인정보 보호 및 보안**에서 아래쪽 Baseball Manager 차단 안내 옆의 **그래도 열기**를 누르고, 다시 뜨는 창에서 **열기**를 누릅니다 (암호 입력).
+- **macOS 14 (Sonoma) 이하**: 응용 프로그램 폴더에서 앱을 **오른쪽 클릭(또는 control+클릭) → 열기**를 누르고, 다시 뜨는 창에서 **열기**를 누릅니다.
+- "손상되었기 때문에 열 수 없습니다"가 뜨면 터미널에서 `xattr -dr com.apple.quarantine "/Applications/Baseball Manager.app"`을 한 번 실행한 뒤 여세요.
+
+세이브는 Mac 안에만 저장됩니다: `~/Library/WebKit/app.baseballmanager.desktop` (게임 안 "불러오기 → 내보내기"로 파일로 꺼낼 수 있습니다). 앱을 휴지통으로 옮겨도 세이브는 남습니다.
 
 ## 의견·버그
 
