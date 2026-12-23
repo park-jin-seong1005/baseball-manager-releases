@@ -224,6 +224,7 @@ footer p{margin:4px 0}
   <div class="wrap">
     <p>이 게임에 나오는 리그·구단·인물은 가상이며, 어떤 프로야구 리그·구단의 공식 라이선스 제품도 아닙니다.</p>
     <p>© 2026 박진성. All rights reserved. 무단 복제·수정·역설계·재배포를 금지합니다.</p>
+    <p class="stat-note" style="font-size:12px;opacity:.6">방문 통계를 위해 GoatCounter를 사용합니다</p>
   </div>
 </footer>
 
@@ -278,5 +279,28 @@ captions.forEach((c, i) => {
   function check(){ if (++done === captions.length && !shown) document.getElementById('shots-empty').hidden = false; }
 });
 </script>
+<script>
+// 방문 집계(GoatCounter) 클릭 이벤트: 내려받기(Windows·Mac)와 디스코드. 집계가 막히거나 늦어도 링크는 그대로 동작한다
+// (기본 동작을 막지 않고, 집계 스크립트가 없으면 아무것도 하지 않는다)
+document.addEventListener('click', function (e) {
+  try {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '', name = null;
+    if (/discord\.gg|discord\.com/i.test(href)) name = 'click-discord';
+    else if (/\.exe(\?|$)/i.test(href)) name = 'download-windows';
+    else if (/\.dmg(\?|$)/i.test(href)) name = 'download-mac';
+    else if (/\/releases\/latest/.test(href)) {
+      // 릴리스 정보를 못 받아 온 경우: 접속한 운영체제로 나눈다
+      var ua = navigator.userAgent || '';
+      name = /Macintosh|Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua) ? 'download-mac' : 'download-windows';
+    }
+    if (!name) return;
+    var gc = window.goatcounter;
+    if (gc && typeof gc.count === 'function') gc.count({ path: name, title: a.textContent.trim().slice(0, 40), event: true });
+  } catch (err) {}
+}, true);
+</script>
+<script data-goatcounter="https://wlstjdchs.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
